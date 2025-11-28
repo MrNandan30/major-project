@@ -1220,6 +1220,20 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    """Auto-seed database on startup if empty"""
+    try:
+        existing = await db.hospitals.count_documents({})
+        if existing == 0:
+            logger.info("Database is empty, seeding with sample data...")
+            await seed_database()
+            logger.info("Database seeded successfully!")
+        else:
+            logger.info(f"Database already has {existing} hospitals")
+    except Exception as e:
+        logger.error(f"Error during startup seed: {e}")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
