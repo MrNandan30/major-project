@@ -83,11 +83,6 @@ const MapsPage = () => {
   const [selectedPlace, setSelectedPlace] = useState(null);
   const [mapCenter, setMapCenter] = useState([40.7128, -74.0060]); // Default to NYC
 
-  useEffect(() => {
-    fetchData();
-    getUserLocation();
-  }, []);
-
   const fetchData = async () => {
     try {
       const [hospRes, storeRes] = await Promise.all([
@@ -115,6 +110,11 @@ const MapsPage = () => {
       );
     }
   };
+
+  useEffect(() => {
+    fetchData();
+    getUserLocation();
+  }, []);
 
   const filteredHospitals = filter === "stores" ? [] : hospitals;
   const filteredStores = filter === "hospitals" ? [] : stores;
