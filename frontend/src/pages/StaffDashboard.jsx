@@ -225,7 +225,7 @@ const StaffDashboard = () => {
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-blue-600">Today's Queue</p>
+                      <p className="text-sm text-blue-600">Today&apos;s Queue</p>
                       <p className="text-3xl font-bold text-blue-700">{stats?.today?.in_queue || 0}</p>
                     </div>
                     <Users className="w-10 h-10 text-blue-400" />
