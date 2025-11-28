@@ -695,6 +695,15 @@ async def get_hospital(hospital_id: str):
         raise HTTPException(status_code=404, detail="Hospital not found")
     return HospitalResponse(**hospital)
 
+@api_router.get("/hospitals/{hospital_id}/doctors", response_model=List[UserResponse])
+async def get_hospital_doctors(hospital_id: str):
+    """Get doctors for a specific hospital - public endpoint for appointment booking"""
+    doctors = await db.users.find(
+        {"role": "doctor", "hospital_id": hospital_id},
+        {"_id": 0, "password": 0}
+    ).to_list(100)
+    return [UserResponse(**d) for d in doctors]
+
 def calculate_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Calculate distance between two points in km using Haversine formula"""
     from math import radians, sin, cos, sqrt, atan2
