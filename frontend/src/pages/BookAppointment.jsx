@@ -504,7 +504,7 @@ const BookAppointment = () => {
 
                   <div className="mt-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
                     <p className="text-sm text-slate-600">
-                      <span className="font-medium">Note:</span> If you don't select a doctor, the hospital staff will assign one based on your symptoms and doctor availability.
+                      <span className="font-medium">Note:</span> If you do not select a doctor, the hospital staff will assign one based on your symptoms and doctor availability.
                     </p>
                   </div>
 
