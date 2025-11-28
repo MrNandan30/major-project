@@ -78,13 +78,10 @@ const BookAppointment = () => {
 
   const fetchHospitalDoctors = async () => {
     try {
-      const response = await axios.get(`${API}/staff/doctors`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      const hospitalDoctors = response.data.filter(d => d.hospital_id === selectedHospital.id);
-      setDoctors(hospitalDoctors);
+      const response = await axios.get(`${API}/hospitals/${selectedHospital.id}/doctors`);
+      setDoctors(response.data);
     } catch (err) {
-      // If staff endpoint fails, try to get doctors from hospital
+      // If endpoint fails, doctors will be empty
       setDoctors([]);
     }
   };
