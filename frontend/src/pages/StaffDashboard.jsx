@@ -677,7 +677,7 @@ const StaffDashboard = () => {
 
       {/* Right Panel - Queue */}
       <aside className="right-panel bg-gradient-to-b from-white to-purple-50/50">
-        <h3 className="font-semibold text-slate-800 mb-4">Today's Queue</h3>
+        <h3 className="font-semibold text-slate-800 mb-4">Today&apos;s Queue</h3>
         
         {queue.length === 0 ? (
           <div className="text-center py-8">
