@@ -227,7 +227,7 @@ const DoctorDashboard = () => {
           <Card className="border-0 shadow-sm">
             <CardContent className="flex flex-col items-center justify-center py-20">
               <Clock className="w-16 h-16 text-slate-300 mb-4" />
-              <h3 className="text-xl font-semibold text-slate-700 mb-2">You're not checked in</h3>
+              <h3 className="text-xl font-semibold text-slate-700 mb-2">You are not checked in</h3>
               <p className="text-slate-500 mb-6">Check in to view and manage your patient queue</p>
               <Button className="bg-blue-600 hover:bg-blue-700" onClick={handleCheckIn}>
                 Check In Now
