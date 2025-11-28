@@ -38,70 +38,88 @@ MediSync is a comprehensive city-wide digital healthcare platform that connects 
 - **Database**: MongoDB
 - **AI**: OpenAI GPT-4o-mini via Emergent Integrations
 
-## Getting Started
+## Getting Started (Local Setup)
 
 ### Prerequisites
-- Node.js 18+
-- Python 3.11+
-- MongoDB
+- Node.js 18+ (https://nodejs.org/)
+- Python 3.11+ (https://python.org/)
+- MongoDB (https://mongodb.com/try/download/community)
+- Yarn package manager (`npm install -g yarn`)
 
-### Installation
+### Step 1: Start MongoDB
 
-1. **Clone the repository**
+**On macOS (with Homebrew):**
 ```bash
-git clone <repository-url>
-cd medisync
+brew services start mongodb-community
 ```
 
-2. **Backend Setup**
+**On Windows:**
+```bash
+# Start MongoDB as a service or run:
+mongod --dbpath C:\data\db
+```
+
+**On Linux:**
+```bash
+sudo systemctl start mongod
+```
+
+**Using Docker:**
+```bash
+docker run -d -p 27017:27017 --name mongodb mongo:latest
+```
+
+### Step 2: Backend Setup
+
 ```bash
 cd backend
+
+# Create virtual environment (optional but recommended)
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
-```
 
-3. **Frontend Setup**
-```bash
-cd frontend
-yarn install
-```
-
-4. **Environment Variables**
-
-Backend `.env`:
-```env
+# Create .env file
+cat > .env << 'EOF'
 MONGO_URL="mongodb://localhost:27017"
 DB_NAME="medisync_db"
 CORS_ORIGINS="*"
-EMERGENT_LLM_KEY="your-key-here"
-JWT_SECRET="your-secret-key"
-```
+JWT_SECRET="your-secret-key-here"
+EMERGENT_LLM_KEY="your-emergent-key-here"
+EOF
 
-Frontend `.env`:
-```env
-REACT_APP_BACKEND_URL="http://localhost:8001"
-```
-
-### Running the Application
-
-1. **Start MongoDB**
-```bash
-mongod
-```
-
-2. **Start Backend**
-```bash
-cd backend
+# Start backend server
 uvicorn server:app --host 0.0.0.0 --port 8001 --reload
 ```
 
-3. **Start Frontend**
+### Step 3: Frontend Setup
+
 ```bash
 cd frontend
+
+# Install dependencies
+yarn install
+
+# Create .env file
+cat > .env << 'EOF'
+REACT_APP_BACKEND_URL="http://localhost:8001"
+EOF
+
+# Start frontend server
 yarn start
 ```
 
-4. **Seed Database**
-Visit the app and the database will be automatically seeded with sample data.
+### Step 4: Access the Application
+
+Open your browser and go to: **http://localhost:3000**
+
+The database will be **automatically seeded** with sample data on first backend startup:
+- 5 Hospitals
+- 15 Doctors (3 per hospital)
+- 5 Hospital Staff members
+- 3 Medical Stores/Pharmacies
 
 ### Demo Credentials
 
@@ -114,7 +132,24 @@ Visit the app and the database will be automatically seeded with sample data.
 - Password: `staff123`
 
 **Patient:**
-- Sign up with your email or use Guest mode
+- Sign up with your email or use **Guest mode** for quick access
+
+## Troubleshooting
+
+### Database Not Showing Data?
+1. Make sure MongoDB is running: `mongosh` should connect
+2. Check backend logs for seed confirmation
+3. Manually trigger seed: `curl -X POST http://localhost:8001/api/seed`
+
+### Backend Not Starting?
+1. Check if port 8001 is available
+2. Verify MongoDB connection: `mongosh mongodb://localhost:27017`
+3. Check all dependencies installed: `pip install -r requirements.txt`
+
+### Frontend Not Loading?
+1. Check if backend is running on port 8001
+2. Verify `.env` file has correct `REACT_APP_BACKEND_URL`
+3. Clear browser cache and restart: `yarn start`
 
 ## API Endpoints
 
@@ -154,10 +189,12 @@ Visit the app and the database will be automatically seeded with sample data.
 
 ### General
 - `GET /api/hospitals` - List hospitals
+- `GET /api/hospitals/{id}/doctors` - Get hospital doctors
 - `GET /api/medical-stores` - List pharmacies
 - `POST /api/messages` - Send message
 - `GET /api/messages` - Get messages
 - `POST /api/sos` - Create SOS alert
+- `POST /api/seed` - Manually seed database
 
 ## Project Structure
 
@@ -187,22 +224,22 @@ Visit the app and the database will be automatically seeded with sample data.
 └── README.md
 ```
 
+## How Data Sync Works
+
+1. **All data is stored in MongoDB** - patients, doctors, hospitals, appointments, messages
+2. **Real-time updates**: When a doctor checks in, they appear as "Available" in booking
+3. **Cross-portal visibility**: 
+   - Patient books appointment → Shows in Staff's pending approvals
+   - Staff assigns doctor → Patient sees confirmed appointment
+   - Doctor completes checkup → Patient sees diagnosis in history
+4. **The database is the single source of truth** - all portals read from the same collections
+
 ## Security Notes
 
 - JWT-based authentication
 - Passwords are hashed using bcrypt
 - All API endpoints are protected with Bearer token authentication
 - CORS is configured for cross-origin requests
-
-## Future Enhancements
-
-- [ ] Mobile app (React Native)
-- [ ] OCR for document scanning
-- [ ] Insurance module integration
-- [ ] Wearable device integration
-- [ ] Family health linking
-- [ ] Video consultation
-- [ ] Prescription e-signing
 
 ## License
 
