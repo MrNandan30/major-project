@@ -392,7 +392,7 @@ async def create_appointment(appointment: AppointmentCreate, current_user: dict 
     try:
         triage_result = await get_triage_score_internal(appointment.symptoms)
         triage_score = triage_result["score"]
-    except:
+    except Exception:
         pass
     
     appointment_id = str(uuid.uuid4())
